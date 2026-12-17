@@ -1,0 +1,323 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QI MASTER</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#080914;
+ color:#f5f5ff;
+}
+header{
+ padding:25px 20px;
+ text-align:center;
+ font-size:25px;
+ font-weight:bold;
+}
+header span{color:#18d5ec}
+.container{
+ max-width:650px;
+ margin:auto;
+ padding:20px;
+ text-align:center;
+}
+.tag{
+ color:#18d5ec;
+ letter-spacing:4px;
+ font-weight:bold;
+ margin-top:35px;
+}
+h1{
+ font-size:40px;
+ line-height:1.15;
+}
+h1 span{
+ background:linear-gradient(90deg,#a16bff,#19d5e9);
+ color:transparent;
+ background-clip:text;
+}
+p{
+ color:#a5afc9;
+ line-height:1.7;
+ font-size:17px;
+}
+button{
+ border:0;
+ border-radius:15px;
+ padding:17px;
+ font-size:17px;
+ font-weight:bold;
+ cursor:pointer;
+}
+.primary{
+ width:100%;
+ background:linear-gradient(90deg,#914ff5,#555ef5);
+ color:white;
+ margin-top:25px;
+}
+.card{
+ background:#111829;
+ border:1px solid #293750;
+ border-radius:18px;
+ padding:22px;
+ margin-top:25px;
+ text-align:left;
+}
+.option{
+ display:block;
+ width:100%;
+ margin-top:12px;
+ background:#1a2133;
+ color:white;
+ border:1px solid #34405a;
+ text-align:left;
+}
+.option:active{background:#5755e9}
+.option:disabled{opacity:.8}
+.progress{
+ background:#242b40;
+ height:9px;
+ border-radius:20px;
+ margin:20px 0;
+ overflow:hidden;
+}
+#bar{
+ height:100%;
+ width:0%;
+ background:#19d5e9;
+ transition:.3s;
+}
+.small{font-size:14px;color:#929db7}
+.result{
+ font-size:55px;
+ color:#19d5e9;
+ font-weight:bold;
+}
+.hidden{display:none}
+footer{
+ text-align:center;
+ padding:30px;
+ color:#75809b;
+ font-size:13px;
+}
+</style>
+</head>
+<body>
+
+<header>QI <span>MASTER</span></header>
+
+<div class="container">
+
+<section id="home">
+ <div class="tag">TESTE SEUS LIMITES</div>
+ <h1>Até onde vai sua <span>inteligência?</span></h1>
+ <p>
+ Responda a 20 questões de lógica, padrões e raciocínio.
+ Ao terminar, descubra seu desempenho em um relatório ilustrativo.
+ </p>
+ <button class="primary" onclick="startQuiz()">COMEÇAR TESTE →</button>
+ <div class="card">
+  <h3>20 perguntas</h3>
+  <p>Desafio completo de raciocínio</p>
+  <p class="small">Teste recreativo, não é uma avaliação clínica de QI.</p>
+ </div>
+</section>
+
+<section id="quiz" class="hidden">
+ <p id="counter">PERGUNTA 1 DE 20</p>
+ <div class="progress"><div id="bar"></div></div>
+ <div class="card">
+  <h2 id="question"></h2>
+  <div id="answers"></div>
+ </div>
+ <p id="feedback"></p>
+</section>
+
+<section id="result" class="hidden">
+ <div class="tag">RESULTADO FINAL</div>
+ <h1>Seu desempenho</h1>
+ <div class="result" id="score"></div>
+ <p id="message"></p>
+ <div class="card">
+  <h3>Seu relatório</h3>
+  <p id="report"></p>
+  <p class="small">Este resultado representa somente seu desempenho neste jogo. Não corresponde a um QI oficial.</p>
+ </div>
+ <button class="primary" onclick="restart()">FAZER TESTE NOVAMENTE ↻</button>
+</section>
+
+</div>
+
+<footer>QI MASTER © 2026</footer>
+
+<script>
+const questions = [
+{
+q:"Qual número completa a sequência? 2, 4, 6, 8, ?",
+a:["9","10","12","14"],c:1
+},
+{
+q:"Qual número vem a seguir? 3, 6, 12, 24, ?",
+a:["30","36","48","50"],c:2
+},
+{
+q:"Qual palavra não pertence ao grupo?",
+a:["Maçã","Banana","Cenoura","Uva"],c:2
+},
+{
+q:"Se todos os gatos são animais, então:",
+a:["Todo animal é gato","Gatos são animais","Nenhum gato é animal","Gatos são plantas"],c:1
+},
+{
+q:"Qual número completa? 1, 4, 9, 16, ?",
+a:["20","24","25","30"],c:2
+},
+{
+q:"João é mais alto que Pedro. Pedro é mais alto que Lucas. Quem é o mais baixo?",
+a:["João","Pedro","Lucas","Não é possível saber"],c:2
+},
+{
+q:"Qual número vem depois? 100, 90, 80, 70, ?",
+a:["65","60","50","55"],c:1
+},
+{
+q:"Se hoje é segunda-feira, que dia será daqui a 10 dias?",
+a:["Quarta-feira","Quinta-feira","Sexta-feira","Sábado"],c:1
+},
+{
+q:"Qual número falta? 5, 10, 20, 40, ?",
+a:["50","60","80","100"],c:2
+},
+{
+q:"Qual figura tem quatro lados iguais?",
+a:["Triângulo","Círculo","Quadrado","Retângulo"],c:2
+},
+{
+q:"Maria tem 3 irmãos. Cada irmão tem uma irmã. Quantos filhos há na família?",
+a:["3","4","5","6"],c:1
+},
+{
+q:"Qual número completa? 2, 5, 8, 11, ?",
+a:["12","13","14","15"],c:2
+},
+{
+q:"Um relógio marca 3 horas. Qual é o ângulo entre os ponteiros?",
+a:["45°","90°","120°","180°"],c:1
+},
+{
+q:"Qual palavra é o contrário de abundante?",
+a:["Grande","Escasso","Enorme","Forte"],c:1
+},
+{
+q:"Se 5 máquinas fazem 5 peças em 5 minutos, quanto tempo 100 máquinas levam para fazer 100 peças?",
+a:["5 minutos","20 minutos","100 minutos","50 minutos"],c:0
+},
+{
+q:"Qual número vem depois? 1, 1, 2, 3, 5, 8, ?",
+a:["10","11","13","15"],c:2
+},
+{
+q:"Pedro tem o dobro da idade de Lucas. Lucas tem 10 anos. Quantos anos Pedro tem?",
+a:["15","20","25","30"],c:1
+},
+{
+q:"Qual número está faltando? 81, 27, 9, 3, ?",
+a:["0","1","2","6"],c:1
+},
+{
+q:"Se alguns livros são azuis e todos os objetos azuis são coloridos, então:",
+a:["Alguns livros são coloridos","Todos os livros são azuis","Nenhum livro é colorido","Todos os objetos são livros"],c:0
+},
+{
+q:"Uma pessoa corre 5 km em 30 minutos. Mantendo o mesmo ritmo, quanto tempo levará para correr 10 km?",
+a:["45 minutos","50 minutos","60 minutos","90 minutos"],c:2
+}
+];
+
+let current=0;
+let points=0;
+let selected=false;
+
+function startQuiz(){
+ current=0;
+ points=0;
+ document.getElementById("home").classList.add("hidden");
+ document.getElementById("result").classList.add("hidden");
+ document.getElementById("quiz").classList.remove("hidden");
+ showQuestion();
+}
+
+function showQuestion(){
+ selected=false;
+ const item=questions[current];
+ document.getElementById("counter").textContent=
+ "PERGUNTA "+(current+1)+" DE 20";
+ document.getElementById("bar").style.width=
+ (current/questions.length*100)+"%";
+ document.getElementById("question").textContent=item.q;
+ document.getElementById("feedback").textContent="";
+ const area=document.getElementById("answers");
+ area.innerHTML="";
+ item.a.forEach((answer,index)=>{
+  const btn=document.createElement("button");
+  btn.className="option";
+  btn.textContent=answer;
+  btn.onclick=()=>chooseAnswer(index,btn);
+  area.appendChild(btn);
+ });
+}
+
+function chooseAnswer(index,btn){
+ if(selected)return;
+ selected=true;
+ const correct=questions[current].c;
+ if(index===correct){
+  points++;
+  document.getElementById("feedback").textContent="✓ Resposta correta!";
+ }else{
+  document.getElementById("feedback").textContent=
+  "Resposta incorreta. A correta era: "+questions[current].a[correct];
+ }
+ document.querySelectorAll(".option").forEach(b=>b.disabled=true);
+ btn.style.borderColor=index===correct?"#19d5e9":"#ed5268";
+ if(index!==correct){
+  document.querySelectorAll(".option")[correct].style.borderColor="#19d5e9";
+ }
+ const next=document.createElement("button");
+ next.className="primary";
+ next.textContent=current===19?"VER RESULTADO →":"PRÓXIMA PERGUNTA →";
+ next.onclick=()=>{
+  current++;
+  if(current<questions.length)showQuestion();
+  else showResult();
+ };
+ document.getElementById("answers").appendChild(next);
+}
+
+function showResult(){
+ document.getElementById("quiz").classList.add("hidden");
+ document.getElementById("result").classList.remove("hidden");
+ document.getElementById("bar").style.width="100%";
+ document.getElementById("score").textContent=points+"/20";
+ let message="";
+ if(points>=18)message="Excelente desempenho! Você acertou quase todas as questões.";
+ else if(points>=14)message="Muito bom! Você demonstrou bom raciocínio.";
+ else if(points>=10)message="Bom trabalho! Continue treinando sua lógica.";
+ else message="Continue praticando! Cada desafio é uma oportunidade de aprender.";
+ document.getElementById("message").textContent=message;
+ document.getElementById("report").textContent=
+ "Você acertou "+points+" de 20 questões e errou "+(20-points)+". Seu aproveitamento foi de "+(points*5)+"%.";
+}
+
+function restart(){
+ document.getElementById("result").classList.add("hidden");
+ document.getElementById("home").classList.remove("hidden");
+}
+</script>
+</body>
+</html>
